@@ -1,0 +1,82 @@
+page {
+  background: #f8f7f2;
+  color: #19352d;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 30rpx;
+}
+
+button {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+button::after {
+  border: 0;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 48rpx;
+  background: #176348;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pressed {
+  opacity: 0.76;
+}
+
+.species-tint {
+  background-image: linear-gradient(rgba(255, 254, 250, 0.87), rgba(255, 254, 250, 0.87));
+}
+
+.chevron {
+  width: 13rpx;
+  height: 13rpx;
+  flex: none;
+  transform: rotate(-45deg);
+  border-right: 3rpx solid #527064;
+  border-bottom: 3rpx solid #527064;
+}
+
+.loading-ring {
+  width: 34rpx;
+  height: 34rpx;
+  box-sizing: border-box;
+  flex: none;
+  border: 4rpx solid #dce8df;
+  border-top-color: #176348;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 36rpx 12rpx;
+  color: #526c61;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.retry-button {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  border-radius: 36rpx;
+  background: #e6eee5;
+  color: #176348;
+  font-size: 26rpx;
+  line-height: 1.5;
+}

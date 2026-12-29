@@ -1,0 +1,82 @@
+<view class="home" aria-hidden="{{welcome}}">
+  <view class="hero">
+    <view class="hero-title" aria-role="heading" aria-level="1">{{copy.appTitle}}</view>
+    <view class="language-switch">
+      <button size="mini" class="language-option {{locale === 'en' ? 'is-selected' : ''}}"
+        data-locale="en" bindtap="selectLanguage" hover-class="language-option-pressed"
+        aria-label="English" aria-pressed="{{locale === 'en'}}" disabled="{{welcome}}">EN</button>
+      <button size="mini" class="language-option {{locale === 'zh' ? 'is-selected' : ''}}"
+        data-locale="zh" bindtap="selectLanguage" hover-class="language-option-pressed"
+        aria-label="简体中文" aria-pressed="{{locale === 'zh'}}" disabled="{{welcome}}">ZH</button>
+    </view>
+  </view>
+
+  <view class="search-box">
+    <view class="search-icon" aria-hidden="true"></view>
+    <input class="search-input" value="{{input}}" bindinput="onInput"
+      placeholder="{{copy.searchHint}}" placeholder-class="search-placeholder"
+      aria-label="{{copy.searchHint}}" confirm-type="search" maxlength="60"
+      disabled="{{welcome}}" />
+    <button wx:if="{{input}}" size="mini" class="clear-button" aria-label="{{copy.clear}}"
+      bindtap="clearSearch" hover-class="pressed">×</button>
+  </view>
+
+  <view wx:if="{{status === 'loading'}}" class="status-line">
+    <view class="loading-ring" aria-hidden="true"></view>
+    <text>{{copy.loading}}</text>
+  </view>
+
+  <view wx:elif="{{status === 'empty'}}" class="message-card">
+    <view class="message-title">{{copy.notFound}}</view>
+  </view>
+
+  <view wx:elif="{{status === 'error' || status === 'noData'}}" class="message-card">
+    <view class="message-title">{{status === 'noData' ? copy.noData : copy.error}}</view>
+    <button class="retry-button" bindtap="retrySearch" hover-class="pressed">{{copy.retry}}</button>
+  </view>
+
+  <view wx:elif="{{status === 'results'}}" class="results">
+    <view class="section-heading" aria-role="heading" aria-level="2">
+      <text>{{keyword ? copy.results : copy.catalog}}</text>
+      <view class="section-rule"></view>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="id" wx:for-item="species"
+      class="species-card species-tint" style="background-color: {{species.background}}">
+      <view class="species-heading">
+        <text class="species-name">{{species.label}}</text>
+        <text class="capture-rate">{{copy.captureRate}} {{species.captureRate === null ? '—' : species.captureRate}}</text>
+      </view>
+      <view wx:if="{{species.pokemon.length}}" class="pokemon-list">
+        <button wx:for="{{species.pokemon}}" wx:key="id" wx:for-item="pokemon"
+          size="mini" class="pokemon-row" data-id="{{pokemon.id}}" bindtap="openPokemon" hover-class="pressed">
+          <text class="pokemon-name">{{pokemon.label}}</text>
+          <view class="chevron" aria-hidden="true"></view>
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="status-line">
+      <view class="loading-ring" aria-hidden="true"></view>
+      <text>{{copy.loading}}</text>
+    </view>
+    <view wx:elif="{{hasMore}}" class="status-line">
+      <text wx:if="{{pageError === 'noData'}}">{{copy.noData}}</text>
+      <button class="retry-button" bindtap="loadNextPage" hover-class="pressed">
+        {{pageError ? copy.retry : copy.loadMore}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{welcome}}" class="welcome-overlay" catchtouchmove="ignoreTouch">
+  <view class="welcome-modal" aria-role="dialog" aria-modal="true" aria-label="{{copy.welcome}}">
+    <view class="welcome-header">
+      <view class="welcome-title" aria-role="heading" aria-level="1">{{copy.welcome}}</view>
+      <view class="welcome-description">{{copy.welcomeDescription}}</view>
+    </view>
+    <view class="welcome-footer">
+      <button class="primary-button welcome-button" bindtap="dismissWelcome" hover-class="pressed">{{copy.start}}</button>
+    </view>
+  </view>
+</view>

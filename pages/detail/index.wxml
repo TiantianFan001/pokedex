@@ -1,0 +1,28 @@
+<view class="detail">
+  <block wx:if="{{status === 'ready'}}">
+    <view class="detail-hero species-tint" style="background-color: {{pokemon.background}}">
+      <view class="detail-title" aria-role="heading" aria-level="1">{{pokemon.label}}</view>
+    </view>
+
+    <view class="ability-card">
+      <view class="ability-heading" aria-role="heading" aria-level="2">{{copy.abilities}}</view>
+      <view wx:if="{{pokemon.abilities.length}}" class="ability-list">
+        <view wx:for="{{pokemon.abilities}}" wx:key="key" class="ability-row">{{item.label}}</view>
+      </view>
+      <view wx:else class="detail-message">{{copy.noAbilities}}</view>
+    </view>
+  </block>
+
+  <view wx:elif="{{status === 'loading'}}" class="status-line">
+    <view class="loading-ring" aria-hidden="true"></view>
+    <text>{{copy.loading}}</text>
+  </view>
+
+  <view wx:else class="detail-state">
+    <view wx:if="{{status === 'error' || status === 'noData'}}" class="detail-message">
+      <view>{{status === 'noData' ? copy.noData : copy.error}}</view>
+      <button class="retry-button" bindtap="retry" hover-class="pressed">{{copy.retry}}</button>
+    </view>
+    <view wx:else class="detail-message">{{copy.notFound}}</view>
+  </view>
+</view>
